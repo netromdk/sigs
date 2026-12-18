@@ -13,7 +13,7 @@ public:
     clickSignal();
   }
 
-  void setAction(std::function<ClickFn> fn)
+  void setAction(const std::function<ClickFn> &fn)
   {
     // Replace any previous handler.
     clickSignal.clear();
@@ -27,10 +27,10 @@ private:
 int main()
 {
   Button btn;
-  btn.setAction([] { std::cout << "fn: clicked" << std::endl; });
+  btn.setAction([] { std::cout << "fn: clicked" << '\n'; });
   btn.click();
 
-  btn.setAction([] { std::cout << "fn2: clicked" << std::endl; });
+  btn.setAction([] { std::cout << "fn2: clicked" << '\n'; });
   btn.click();
 
   return 0;

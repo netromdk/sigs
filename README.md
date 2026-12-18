@@ -1,6 +1,6 @@
-[![Test](https://github.com/netromdk/sigs/workflows/Test/badge.svg?branch=master)](https://github.com/netromdk/sigs/actions)
-[![Clang Sanitizers](https://github.com/netromdk/sigs/workflows/Clang%20Sanitizers/badge.svg?branch=master)](https://github.com/netromdk/sigs/actions)
-[![CodeQL](https://github.com/netromdk/sigs/workflows/CodeQL/badge.svg?branch=master)](https://github.com/netromdk/sigs/security/code-scanning)
+[![Test](https://github.com/netromdk/sigs/actions/workflows/test.yml/badge.svg)](https://github.com/netromdk/sigs/actions/workflows/test.yml)
+[![Clang Sanitizers](https://github.com/netromdk/sigs/actions/workflows/test-sanitizers.yml/badge.svg)](https://github.com/netromdk/sigs/actions/workflows/test-sanitizers.yml)
+[![CodeQL](https://github.com/netromdk/sigs/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/netromdk/sigs/actions/workflows/codeql-analysis.yml)
 
 # sigs
 Simple thread-safe signal/slot C++20 library, which is templated and include-only. No linking required. Just include the header file "*sigs.h*" (C++17 version in "*sigs17.h*").
@@ -253,7 +253,7 @@ s();
 Customizing lock and mutex types
 ================================
 
-The default signal type `sigs::Signal<T>` is actually short for `sigs::BasicSignal<T, sigs::BasicLock>` (with `sigs::BasicLock = std::lock_guard<std::mutex>`). Thus the lock type is `std::lock_guard` and the mutex type is `std::mutex`.
+The default signal type `sigs::Signal<T>` is actually short for `sigs::BasicSignal<T, sigs::BasicLock>` (with `sigs::BasicLock = std::scoped_guard<std::mutex>`). Thus the lock type is `std::scoped_guard` and the mutex type is `std::mutex`.
 
 Custom lock and mutex types can be supplied by defining a new type, for instance:
 ```c++

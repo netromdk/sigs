@@ -73,6 +73,8 @@ namespace sigs {
 template <typename... Args>
 struct Use final {
   constexpr Use(const Use &) = delete;
+  constexpr ~Use() = delete;
+
   constexpr Use(Use &&) = delete;
 
   constexpr Use &operator=(const Use &) = delete;
@@ -313,7 +315,7 @@ public:
   constexpr virtual ~BasicSignal() noexcept
   {
     Lock lock(entriesMutex);
-    for (auto &entry : entries) {
+    for (const auto &entry : entries) {
       if (auto conn = entry.conn(); conn) {
         conn->deleter = nullptr;
       }
@@ -420,7 +422,8 @@ public:
     if (blocked()) return;
 
     Lock lock(entriesMutex);
-    for (auto &entry : entries) {
+
+    for (const auto &entry : entries) {
       if (auto *sig = entry.signal(); sig) {
         (*sig)(std::forward<Args>(args)...);
       }
@@ -438,7 +441,7 @@ public:
     if (blocked()) return;
 
     Lock lock(entriesMutex);
-    for (auto &entry : entries) {
+    for (const auto &entry : entries) {
       if (auto *sig = entry.signal(); sig) {
         (*sig)(retFunc, std::forward<Args>(args)...);
       }
