@@ -8,15 +8,26 @@ class Mutex {
 public:
   void lock()
   {
-    locks++;
+    locks_++;
+  }
+
+  [[nodiscard]] int locks() const
+  {
+    return locks_;
   }
 
   void unlock()
   {
-    unlocks++;
+    unlocks_++;
   }
 
-  int locks = 0, unlocks = 0;
+  [[nodiscard]] int unlocks() const
+  {
+    return unlocks_;
+  }
+
+private:
+  int locks_ = 0, unlocks_ = 0;
 };
 
 template <typename Mutex>
@@ -32,8 +43,8 @@ public:
   ~Lock()
   {
     m.unlock();
-    EXPECT_EQ(m.locks, m.unlocks);
-    EXPECT_GT(m.locks, 0);
+    EXPECT_EQ(m.locks(), m.unlocks());
+    EXPECT_GT(m.locks(), 0);
   }
 
   Lock(const Lock &) = delete;
