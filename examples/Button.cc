@@ -13,7 +13,7 @@ public:
     clickSignal();
   }
 
-  void setAction(std::function<ClickFn> fn)
+  void setAction(const std::function<ClickFn> &fn)
   {
     // Replace any previous handler.
     clickSignal.clear();

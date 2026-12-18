@@ -419,7 +419,7 @@ TEST(General, copyConstructible)
   s.connect([] {});
   s.setBlocked(true);
 
-  decltype(s) s2(s);
+  decltype(s) const s2(s);
   ASSERT_EQ(s2.size(), 2);
   ASSERT_TRUE(s2.blocked());
 }
@@ -442,7 +442,7 @@ TEST(General, dontMoveRvalues)
   sigs::Signal<void(std::string)> s;
 
   std::string res;
-  auto func = [&res](std::string str) { res += str; };
+  auto func = [&res](const std::string &str) { res += str; };
   s.connect(func);
   s.connect(func);
   s.connect(func);
@@ -456,7 +456,7 @@ TEST(General, dontMoveRvaluesReturnValue)
   sigs::Signal<int(std::string)> s;
 
   std::string res;
-  auto func = [&res](std::string str) -> int {
+  auto func = [&res](const std::string &str) -> int {
     res += str;
     return 1;
   };
@@ -474,7 +474,7 @@ TEST(General, dontMoveRvaluesReturnValue)
 TEST(General, dontMoveRvaluesSubSignal)
 {
   std::string res;
-  auto func = [&res](std::string str) { res += str; };
+  auto func = [&res](const std::string &str) { res += str; };
 
   sigs::Signal<void(std::string)> s;
   s.connect(func);
@@ -512,7 +512,7 @@ TEST(General, threadedDontMoveRvalues)
 {
   unsigned int sum = 0;
   std::string res;
-  auto func = [&](std::string str) {
+  auto func = [&](const std::string &str) {
     sum++;
     res += str;
   };
