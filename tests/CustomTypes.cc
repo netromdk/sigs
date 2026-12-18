@@ -36,6 +36,7 @@ public:
     EXPECT_GT(m.locks, 0);
   }
 
+private:
   Mutex &m;
 };
 
