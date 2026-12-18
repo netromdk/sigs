@@ -279,7 +279,6 @@ TEST(General, clearEquivalentToAllDisconnects)
   sigs::Signal<void()> s;
 
   {
-    calls = 0;
     auto conn1 = s.connect(slot);
     auto conn2 = s.connect(slot);
     s();
