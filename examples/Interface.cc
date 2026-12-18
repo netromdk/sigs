@@ -24,10 +24,10 @@ private:
 int main()
 {
   Button btn;
-  btn.clickSignal()->connect([] { std::cout << "direct fn" << std::endl; });
-  btn.clickSignal()->connect([] { std::cout << "direct fn 2" << std::endl; });
+  btn.clickSignal()->connect([] { std::cout << "direct fn" << '\n'; });
+  btn.clickSignal()->connect([] { std::cout << "direct fn 2" << '\n'; });
 
-  auto conn = btn.clickSignal()->connect([] { std::cout << "you won't see me" << std::endl; });
+  auto conn = btn.clickSignal()->connect([] { std::cout << "you won't see me" << '\n'; });
   conn->disconnect();
 
   btn.click();

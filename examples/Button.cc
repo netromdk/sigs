@@ -27,10 +27,10 @@ private:
 int main()
 {
   Button btn;
-  btn.setAction([] { std::cout << "fn: clicked" << std::endl; });
+  btn.setAction([] { std::cout << "fn: clicked" << '\n'; });
   btn.click();
 
-  btn.setAction([] { std::cout << "fn2: clicked" << std::endl; });
+  btn.setAction([] { std::cout << "fn2: clicked" << '\n'; });
   btn.click();
 
   return 0;

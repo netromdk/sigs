@@ -8,15 +8,15 @@ class Calculator {
 public:
   void execute()
   {
-    std::cout << "Calculating.." << std::endl;
+    std::cout << "Calculating.." << '\n';
 
     int sum = 0;
     executeSignal_([&sum](int retVal) {
-      std::cout << "Incoming value: " << retVal << std::endl;
+      std::cout << "Incoming value: " << retVal << '\n';
       sum += retVal;
     });
 
-    std::cout << "Sum of calculation: " << sum << std::endl;
+    std::cout << "Sum of calculation: " << sum << '\n';
   }
 
   [[nodiscard]] auto executeSignal()
