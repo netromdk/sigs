@@ -1,6 +1,6 @@
-[![Test](https://github.com/netromdk/sigs/workflows/Test/badge.svg?branch=master)](https://github.com/netromdk/sigs/actions)
-[![Clang Sanitizers](https://github.com/netromdk/sigs/workflows/Clang%20Sanitizers/badge.svg?branch=master)](https://github.com/netromdk/sigs/actions)
-[![CodeQL](https://github.com/netromdk/sigs/workflows/CodeQL/badge.svg?branch=master)](https://github.com/netromdk/sigs/security/code-scanning)
+[![Test](https://github.com/netromdk/sigs/actions/workflows/test.yml/badge.svg)](https://github.com/netromdk/sigs/actions/workflows/test.yml)
+[![Clang Sanitizers](https://github.com/netromdk/sigs/actions/workflows/test-sanitizers.yml/badge.svg)](https://github.com/netromdk/sigs/actions/workflows/test-sanitizers.yml)
+[![CodeQL](https://github.com/netromdk/sigs/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/netromdk/sigs/actions/workflows/codeql-analysis.yml)
 
 # sigs
 Simple thread-safe signal/slot C++20 library, which is templated and include-only. No linking required. Just include the header file "*sigs.h*" (C++17 version in "*sigs17.h*").
