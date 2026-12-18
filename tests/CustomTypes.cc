@@ -1,5 +1,3 @@
-#include <mutex>
-
 #include "gtest/gtest.h"
 
 #include "sigs.h"
