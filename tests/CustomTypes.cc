@@ -36,6 +36,12 @@ public:
     EXPECT_GT(m.locks, 0);
   }
 
+  Lock(const Lock &) = delete;
+  Lock(Lock &&) = delete;
+
+  Lock &operator=(const Lock &) = delete;
+  Lock &operator=(Lock &&) = delete;
+
 private:
   Mutex &m;
 };
