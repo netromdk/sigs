@@ -253,7 +253,7 @@ s();
 Customizing lock and mutex types
 ================================
 
-The default signal type `sigs::Signal<T>` is actually short for `sigs::BasicSignal<T, sigs::BasicLock>` (with `sigs::BasicLock = std::lock_guard<std::mutex>`). Thus the lock type is `std::lock_guard` and the mutex type is `std::mutex`.
+The default signal type `sigs::Signal<T>` is actually short for `sigs::BasicSignal<T, sigs::BasicLock>` (with `sigs::BasicLock = std::scoped_guard<std::mutex>`). Thus the lock type is `std::scoped_guard` and the mutex type is `std::mutex`.
 
 Custom lock and mutex types can be supplied by defining a new type, for instance:
 ```c++
