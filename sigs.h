@@ -73,6 +73,8 @@ namespace sigs {
 template <typename... Args>
 struct Use final {
   constexpr Use(const Use &) = delete;
+  constexpr ~Use() = delete;
+
   constexpr Use(Use &&) = delete;
 
   constexpr Use &operator=(const Use &) = delete;
